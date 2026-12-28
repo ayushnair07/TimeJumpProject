@@ -12,7 +12,6 @@ out vec3 Normal;
 void main()
 {
     FragPos = vec3(uModel * vec4(aPos, 1.0));
-    // Correctly transform normal to world space
     Normal = mat3(transpose(inverse(uModel))) * aNormal;
     gl_Position = uProj * uView * vec4(FragPos, 1.0);
 }

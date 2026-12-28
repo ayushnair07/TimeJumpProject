@@ -21,7 +21,7 @@ public:
     glm::mat4 GetViewMatrix() const;
     glm::mat4 GetProjection(float aspect) const;
 
-    void UpdateAuto(float timeSeconds);
+    void UpdateAuto(float timeSeconds);       // orbit around the scene
     void ProcessKeyboard(char key, float dt);
     void ProcessMouseMovement(float dx, float dy);
 };

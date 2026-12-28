@@ -1,16 +1,14 @@
 #pragma once
 
-// ModelLoader.h
 #include <glad/glad.h>
 #include <string>
 #include <vector>
 #include <glm/glm.hpp>
 
-// Simple submesh / material containers for GL
 struct SubMeshRange {
-    int materialId = -1;      // index into material list
-    size_t indexOffset = 0;   // offset in indices (not bytes)
-    size_t indexCount = 0;    // number of indices (triangles*3)
+    int materialId = -1;
+    size_t indexOffset = 0;
+    size_t indexCount = 0;
 };
 
 struct MaterialGL {
@@ -23,13 +21,12 @@ struct MeshGL_Model {
     GLuint VAO = 0;
     GLuint VBO = 0;
     GLuint EBO = 0;
-    size_t indexCount = 0;                     // total indices
-    std::vector<SubMeshRange> submeshes;       // ranges by material / shape
-    std::vector<MaterialGL> materials;         // materials
+    size_t indexCount = 0;
+    std::vector<SubMeshRange> submeshes;
+    std::vector<MaterialGL> materials;
 };
 
-
 bool LoadOBJWithMaterials(const std::string& objPath, MeshGL_Model& outMesh, const std::string& workingFolderFallback = "");
-
-
 GLuint LoadTexture2D(const std::string& path, bool& outHasAlpha);
+// RGB colour + greyscale mask -> RGBA
+GLuint LoadTexture2DWithAlphaMask(const std::string& colorPath, const std::string& maskPath);

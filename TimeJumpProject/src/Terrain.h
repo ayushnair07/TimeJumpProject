@@ -1,6 +1,5 @@
 #pragma once
 #include <glad/glad.h>
-
 #include <glm/glm.hpp>
 #include <string>
 #include <vector>
@@ -10,16 +9,14 @@ public:
     Terrain();
     ~Terrain();
 
-    // Load a greyscale heightmap (path relative to exe or resources folder),
-    // and an albedo texture for the terrain.
+    // Heightmap + albedo texture -> GPU mesh
     bool Load(const std::string& heightmapPath, const std::string& texturePath,
         float heightScale = 20.0f, float size = 100.0f);
 
-    void Draw(); // binds texture and draws mesh
+    void Draw();
     float GetHeightAt(float worldX, float worldZ) const;
-    // optional transform
-    glm::mat4 model = glm::mat4(1.0f);
 
+    glm::mat4 model = glm::mat4(1.0f);
     void SetTexture(GLuint tex) { textureID = tex; }
     GLuint GetTexture() const { return textureID; }
 
@@ -35,12 +32,11 @@ private:
     std::vector<glm::vec3> normals;
     std::vector<glm::vec2> uvs;
     std::vector<unsigned int> indices;
-        int hmWidth = 0;
+
+    int hmWidth = 0;
     int hmHeight = 0;
-    std::vector<float> hmData; // row-major: hmData[row*hmWidth + col]
-    float worldScaleY = 25.0f; // how heightmap values map to world Y
-    float worldSizeX = 200.0f; // X dimension in world units (full terrain width)
-    float worldSizeZ = 200.0f; // Z dimension in world units (full terrain depth)
+    std::vector<float> hmData; // 0..1 heights, row-major
+    float worldScaleY = 25.0f;
+    float worldSizeX = 200.0f;
+    float worldSizeZ = 200.0f;
 };
-
-

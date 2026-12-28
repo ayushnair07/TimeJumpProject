@@ -1,5 +1,5 @@
-#include <glad/glad.h>
 #include "Shader.h"
+#include <glad/glad.h>
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -25,12 +25,14 @@ unsigned int Shader::CompileShader(unsigned int type, const std::string& source)
     glShaderSource(shader, 1, &src, nullptr);
     glCompileShader(shader);
 
-    int success;
+    int success = 0;
     glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
     if (!success) {
         char log[1024];
         glGetShaderInfoLog(shader, 1024, nullptr, log);
-        std::cerr << "Shader compile error (" << (type == GL_VERTEX_SHADER ? "VERTEX" : "FRAGMENT") << "):\n" << log << "\n";
+        std::cerr << "Shader compile error ("
+                  << (type == GL_VERTEX_SHADER ? "VERTEX" : "FRAGMENT")
+                  << "):\n" << log << "\n";
     }
     return shader;
 }
@@ -48,7 +50,7 @@ bool Shader::LoadFromFiles(const std::string& vertexPath, const std::string& fra
     glAttachShader(ID, frag);
     glLinkProgram(ID);
 
-    int success;
+    int success = 0;
     glGetProgramiv(ID, GL_LINK_STATUS, &success);
     if (!success) {
         char log[1024];
@@ -58,12 +60,10 @@ bool Shader::LoadFromFiles(const std::string& vertexPath, const std::string& fra
 
     glDeleteShader(vert);
     glDeleteShader(frag);
-    return success;
+    return success != 0;
 }
 
-void Shader::Use() const {
-    glUseProgram(ID);
-}
+void Shader::Use() const { glUseProgram(ID); }
 
 void Shader::SetBool(const std::string& name, bool value) const {
     glUniform1i(glGetUniformLocation(ID, name.c_str()), (int)value);

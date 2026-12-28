@@ -426,3 +426,10 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Vendored third-party binaries (GLEW, GLFW). Their upstream layout nests them
+# under "Release" and "bin" directories, so the build-output rules above would
+# otherwise exclude them and break the build on a fresh clone.
+!TimeJumpProject/lib/**
+!TimeJumpProject/bin/glew-2.2.0/
+!TimeJumpProject/bin/glew-2.2.0/**

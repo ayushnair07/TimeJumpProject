@@ -1,16 +1,18 @@
 #include "stb_image.h"
+#include <glad/glad.h>
 #include <iostream>
 #include <string>
-#include <glad/glad.h> 
 
+// Small standalone texture helper (RGBA, mipmapped).
 static GLuint LoadTexture2D_File(const std::string& path, bool flipY = true) {
     stbi_set_flip_vertically_on_load(flipY);
-    int w, h, n;
-    unsigned char* data = stbi_load(path.c_str(), &w, &h, &n, 4); // force RGBA
+    int w = 0, h = 0, n = 0;
+    unsigned char* data = stbi_load(path.c_str(), &w, &h, &n, 4);
     if (!data) {
         std::cerr << "LoadTexture2D_File: failed to load: " << path << "\n";
         return 0;
     }
+
     GLuint tid = 0;
     glGenTextures(1, &tid);
     glBindTexture(GL_TEXTURE_2D, tid);

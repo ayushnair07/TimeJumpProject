@@ -7,8 +7,6 @@ in vec3 Normal;
 uniform vec3 viewPos;
 uniform samplerCube skybox;
 uniform float uDayFactor;
-
-// PBR uniforms from main.cpp
 uniform vec3 baseColor;
 uniform float metal;
 uniform float roughness;
@@ -17,29 +15,18 @@ void main()
 {
     vec3 N = normalize(Normal);
     vec3 V = normalize(viewPos - FragPos);
-    // Calculate reflection vector
-    vec3 R = reflect(-V, N); 
-
+    vec3 R = reflect(-V, N);
+    R.y = -R.y; // cube capture is flipped on Y
 
     vec3 reflectionColor = texture(skybox, R).rgb;
-
-
     float day = clamp(uDayFactor, 0.0, 1.0);
-    vec3 nightTint = vec3(0.01, 0.02, 0.05); // The same dark blue
-    float mixFactor = pow(day, 0.5);
-    
-
-    vec3 finalReflection = mix(nightTint, reflectionColor, mixFactor);
-
+    vec3 finalReflection = mix(vec3(0.05, 0.07, 0.12), reflectionColor, pow(day, 0.35));
 
     vec3 finalColor = mix(baseColor, finalReflection, metal);
-    
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.0);
+    finalColor = mix(finalColor, finalReflection, fresnel * (1.0 - roughness * 0.5));
 
-    float fresnel = 1.0 - max(dot(N, V), 0.0);
-    finalColor = mix(finalColor, finalReflection, fresnel * (1.0 - roughness));
-
-    // Gamma correction
-    finalColor = pow(finalColor, vec3(1.0/2.2));
-
+    finalColor = finalColor / (finalColor + vec3(1.0));
+    finalColor = pow(finalColor, vec3(1.0 / 2.2));
     FragColor = vec4(finalColor, 1.0);
 }

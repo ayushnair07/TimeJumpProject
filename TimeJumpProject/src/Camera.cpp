@@ -1,4 +1,3 @@
-#include <glm/gtc/matrix_transform.hpp>
 #include "Camera.h"
 #include <cmath>
 
@@ -11,16 +10,13 @@ glm::mat4 Camera::GetProjection(float aspect) const {
 }
 
 void Camera::UpdateAuto(float t) {
-    // simple circular path camera motion around origin
     float radius = 120.0f;
-    float speedFactor = 0.08f;
-    float angle = t * speedFactor;
+    float angle = t * 0.08f;
 
     pos.x = radius * std::cos(angle);
     pos.z = radius * std::sin(angle);
     pos.y = 40.0f + 10.0f * std::sin(angle * 0.5f);
-
-    front = glm::normalize(glm::vec3(-pos.x, -pos.y * 0.2f, -pos.z)); // look toward origin
+    front = glm::normalize(glm::vec3(-pos.x, -pos.y * 0.2f, -pos.z));
 }
 
 void Camera::ProcessKeyboard(char key, float dt) {
@@ -34,12 +30,8 @@ void Camera::ProcessKeyboard(char key, float dt) {
 }
 
 void Camera::ProcessMouseMovement(float dx, float dy) {
-    dx *= sensitivity;
-    dy *= sensitivity;
-
-    yaw += dx;
-    pitch += dy;
-
+    yaw += dx * sensitivity;
+    pitch += dy * sensitivity;
     if (pitch > 89.0f) pitch = 89.0f;
     if (pitch < -89.0f) pitch = -89.0f;
 
